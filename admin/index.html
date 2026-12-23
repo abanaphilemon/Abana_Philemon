@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Portfolio — Easy Editor</title>
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+<div id="auth-screen" class="auth-screen" hidden>
+  <div class="auth-card">
+    <div class="auth-mark" aria-hidden="true"></div>
+    <h1 id="auth-title">Welcome</h1>
+    <p id="auth-help" class="muted"></p>
+    <form id="login-form" class="form-stack">
+      <label class="field"><span>Your email</span><input name="email" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="••••••••"></label>
+      <button type="submit" class="btn btn--primary btn--full" id="auth-btn">Get started</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo" aria-hidden="true"></span>
+      <div><strong>My Portfolio</strong><small>Easy editor</small></div>
+    </div>
+    <nav class="sidebar__nav" id="sidebar-nav" aria-label="Editor sections"></nav>
+    <div class="sidebar__foot">
+      <div id="who" class="sidebar__who"></div>
+      <button type="button" class="sidebar__logout" id="logout">Log out</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Open menu">☰</button>
+      <div class="topbar__title"><span id="topbar-kicker" class="eyebrow"></span><h1 id="topbar-title"></h1></div>
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--ghost" id="preview-site">View website ↗</button>
+      </div>
+    </header>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <main id="main" class="main"></main>
+  </div>
+</div>
+<script src="/app.js?v=3"></script>
+</body>
+</html>
