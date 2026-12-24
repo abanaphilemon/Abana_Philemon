@@ -10,7 +10,7 @@ export default function Footer() {
         <div>
           <p className="eyebrow">Let's create something meaningful</p>
           <h2>Start a conversation.</h2>
-          <a className="footer__email" href={site.email}>{site.email.replace(/^mailto:/, "")} ↗</a>
+          {site.email && <a className="footer__email" href={site.email}>{site.email.replace(/^mailto:/, "")} ↗</a>}
         </div>
         <div className="footer__socials">
           {site.socials.map(s => <a key={s.id} href={s.link} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}

@@ -46,7 +46,7 @@ export default function Browser({ items, heading, intro, compact = false, showSe
           <label className="select-wrap" key={k}>
             <span className="sr-only">Filter by {k}</span>
             <select aria-label={`Filter by ${k}`} value={filters[k] || ""} onChange={e => setFilters({ ...filters, [k]: e.target.value })}>
-              <option value="">All {k === "level" ? "levels" : k === "identity" ? "identities" : k + "s"}</option>
+              <option value="">All {{ identity: "identities", category: "categories", year: "years", status: "statuses", level: "levels" }[k]}</option>
               {options[k].map(v => <option key={v} value={v}>{v}</option>)}
             </select>
           </label>

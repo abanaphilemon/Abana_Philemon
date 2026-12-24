@@ -1,10 +1,26 @@
 {
   "siteName": "Abana Philemon O",
   "tagline": "",
+  "location": "",
   "profilePhoto": "",
   "identities": {
-    "Cybersecurity": { "name": "", "logo": "", "tagline": "", "intro": "" },
-    "Fashion": { "name": "", "logo": "", "tagline": "", "intro": "" },
-    "Visuals": { "name": "", "logo": "", "tagline": "", "intro": "" }
+    "Cybersecurity": {
+      "name": "",
+      "logo": "",
+      "tagline": "",
+      "intro": ""
+    },
+    "Fashion": {
+      "name": "",
+      "logo": "",
+      "tagline": "",
+      "intro": ""
+    },
+    "Visuals": {
+      "name": "",
+      "logo": "media/1798106365315-WhatsApp-Image-2026-03-18-at-6.10.08-AM.jpeg",
+      "tagline": "",
+      "intro": ""
+    }
   }
 }

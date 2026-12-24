@@ -42,11 +42,11 @@ export default function IdentityPage() {
         <Hero3D variant={name.toLowerCase() as "cybersecurity" | "fashion" | "visuals"} />
       </section>
       <div className="identity-jump">
-        <a href="#projects">Projects ({projects.length})</a>
-        <a href="#products">Products ({products.length})</a>
-        <a href="#expertise">Skills & tools</a>
-        <a href="#background">Education & background</a>
-        <a href="#all">All {name.toLowerCase()} content</a>
+        <button type="button" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>Projects ({projects.length})</button>
+        <button type="button" onClick={() => document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })}>Products ({products.length})</button>
+        <button type="button" onClick={() => document.getElementById("expertise")?.scrollIntoView({ behavior: "smooth" })}>Skills & tools</button>
+        <button type="button" onClick={() => document.getElementById("background")?.scrollIntoView({ behavior: "smooth" })}>Education & background</button>
+        <button type="button" onClick={() => document.getElementById("all")?.scrollIntoView({ behavior: "smooth" })}>All {name.toLowerCase()} content</button>
       </div>
       <section id="projects"><Browser heading="Projects" items={projects} compact /></section>
       <section id="products"><Browser heading="Products" items={products} compact /></section>

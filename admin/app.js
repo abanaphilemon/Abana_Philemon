@@ -1,8 +1,9 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-let state = { items: [], media: [], settings: null };
+let state = { items: [], media: [], settings: null, siteUrl: "http://localhost:5173/", pickPath: null };
 let view = "profile";
 let editingId = null;
+const openSite = () => window.open(state.siteUrl || "http://localhost:5173/", "_blank");
 
 function toast(msg, err = false) {
   const el = $("#toast");
@@ -306,6 +307,7 @@ function render() {
   else if (view === "media") main.innerHTML = mediaHtml();
   else if (view === "publish") main.innerHTML = publishHtml();
   else main.innerHTML = sectionHtml(view);
+  state.pickPath = null;
   bindUploads();
   bindPage();
 }
@@ -331,6 +333,7 @@ function uploader(key, { label, hint, accept = "image/*", value = "", pick = tru
       <button type="button" class="btn btn--sm btn--danger" data-remove="${esc(key)}">Remove</button>
     </div>
     ${pick ? `<div class="upload__exists"><span>Reuse an uploaded picture:</span><select data-pick="${esc(key)}">${mediaOptions(value)}</select></div>` : ""}
+    <div class="upload__path"><span>Or paste a picture path / link:</span><input type="text" data-path="${esc(key)}" value="${esc(value)}" placeholder="media/your-picture.png  or  https://…"></div>
     <input type="hidden" name="${esc(key)}" data-value="${esc(key)}" value="${esc(value)}">
   </div>`;
 }
@@ -338,10 +341,12 @@ function previewInner(value) {
   if (!value) return "";
   return isImg(value) ? `<img src="${esc(imgSrc(value))}" alt="Preview">` : `<span class="doc-badge">${esc(prettyName(value))}</span>`;
 }
-function setUploadValue(key, path) {
+function setUploadValue(key, path, syncPath = true) {
   const input = document.querySelector(`[data-value="${key}"]`);
   if (!input) return;
   input.value = path;
+  const pathInput = document.querySelector(`[data-path="${key}"]`);
+  if (pathInput && syncPath) pathInput.value = path;
   const prev = document.querySelector(`[data-preview="${key}"]`);
   if (prev) { prev.innerHTML = previewInner(path); prev.classList.toggle("upload__preview--on", !!path && isImg(path)); }
   const actions = document.querySelector(`[data-actions="${key}"]`);
@@ -356,6 +361,12 @@ async function handleFile(file, key, bucket = "media") {
     const path = await uploadToMedia(file, bucket);
     if (key !== "__media__") setUploadValue(key, path);
     await refreshMediaOnly();
+    renderNav();
+    if (key === "__media__") render();
+    else {
+      const pick = document.querySelector(`[data-pick="${key}"]`);
+      if (pick) { pick.innerHTML = mediaOptions(path); pick.value = path; }
+    }
     toast(key === "__media__" ? "Uploaded: " + prettyName(path) : "Picture ready: " + prettyName(path) + ". Now click Save.");
   } catch (e) { toast(e.message, true); }
 }
@@ -374,6 +385,7 @@ function bindUploads() {
   });
   $$("[data-remove]").forEach(b => b.onclick = () => setUploadValue(b.dataset.remove, ""));
   $$("[data-pick]").forEach(sel => sel.onchange = () => setUploadValue(sel.dataset.pick, sel.value));
+  $$("[data-path]").forEach(input => input.oninput = () => setUploadValue(input.dataset.path, input.value.trim(), false));
   $$("[data-upload]").forEach(zone => {
     zone.ondragover = e => { e.preventDefault(); zone.classList.add("upload--drag"); };
     zone.ondragleave = () => zone.classList.remove("upload--drag");
@@ -399,7 +411,7 @@ function profileHtml() {
           <label class="field"><span>Your name</span><input name="siteName" value="${esc(s.siteName)}" placeholder="e.g. Abana Philemon O"></label>
           <label class="field"><span>Headline</span><input name="tagline" value="${esc(s.tagline)}" placeholder="e.g. Cybersecurity · Fashion · Visuals"></label>
           <label class="field"><span>Where are you based?</span><input name="location" value="${esc(s.location)}" placeholder="e.g. Accra, Ghana — shown on homepage & CV"></label>
-          <div class="field field--full"><span>Your photo / portrait</span>${uploader("profilePhoto", { label: "Click to choose your photo or drag it here", hint: "PNG, JPG, WebP or SVG — shown beside your name on the homepage, menu and CV", value: s.profilePhoto, pick: false })}</div>
+          <div class="field field--full"><span>Your photo / portrait</span>${uploader("profilePhoto", { label: "Click to choose your photo or drag it here", hint: "PNG, JPG, WebP or SVG — shown beside your name on the homepage, menu and CV", value: state.pickPath || s.profilePhoto || "", pick: false })}</div>
         </div>
       </section>
       ${ids.map((n, i) => {
@@ -449,7 +461,7 @@ function sectionHtml(type) {
       <input type="hidden" name="id" value="${esc(editing?.id || "")}">
       <div class="form-layout">
         <div class="form-stack">
-          ${cfg.cover ? `<div class="field"><span>${esc(cfg.cover.label)}</span>${uploader("file", { label: "Click to choose a picture or drag it here", hint: cfg.cover.hint, accept: cfg.cover.accept || "image/*", value: values.file || "", pick: true })}</div>` : ""}
+          ${cfg.cover ? `<div class="field"><span>${esc(cfg.cover.label)}</span>${uploader("file", { label: "Click to choose a picture or drag it here", hint: cfg.cover.hint, accept: cfg.cover.accept || "image/*", value: state.pickPath || values.file || "", pick: true })}</div>` : ""}
           <div class="form-grid">${cfg.fields.map(f => fieldHtml(f, values)).join("")}</div>
         </div>
         <div class="form-layout__side">
@@ -495,7 +507,7 @@ function mediaHtml() {
       ${state.media.length ? `<div class="media-grid">${state.media.map(m => `<div class="media-tile">
         <div class="media-tile__view">${isImg(m.name) ? `<img src="/${esc(m.path)}" alt="${esc(m.name)}" loading="lazy">` : `<span>${esc(m.name.split(".").pop().toUpperCase())}</span>`}</div>
         <div class="media-tile__info">${esc(prettyName(m.name))}<br>${esc(m.webPath)} · ${(m.size / 1024).toFixed(0)} KB</div>
-        <div class="media-tile__actions"><button type="button" class="btn btn--sm btn--ghost" data-copy="${esc(m.webPath)}">Copy path</button><button type="button" class="btn btn--sm btn--danger" data-mdel="${esc(m.bucket)}|${esc(m.name)}">Delete</button></div>
+        <div class="media-tile__actions"><button type="button" class="btn btn--sm btn--primary" data-use="${esc(m.webPath)}">Use in form</button><button type="button" class="btn btn--sm btn--ghost" data-copy="${esc(m.webPath)}">Copy path</button><button type="button" class="btn btn--sm btn--danger" data-mdel="${esc(m.bucket)}|${esc(m.name)}">Delete</button></div>
       </div>`).join("")}</div>` : `<div class="empty">Nothing uploaded yet. Choose a picture above to get started.</div>`}
     </section>`;
 }
@@ -538,7 +550,7 @@ function bindPage() {
       try { await api("/api/settings", { settings }); toast("Profile, names and logos saved!"); await refresh(); }
       catch (err) { toast(err.message, true); }
     };
-    $("#preview-brand").onclick = () => window.open("/", "_blank");
+    $("#preview-brand").onclick = () => openSite();
   } else if (view === "media") {
     $("#media-file").onchange = e => {
       const file = e.target.files[0];
@@ -546,9 +558,13 @@ function bindPage() {
       e.target.value = "";
     };
     $("#media-choose").onclick = () => $("#media-file").click();
+    $$("[data-use]").forEach(b => b.onclick = () => {
+      state.pickPath = b.dataset.use;
+      toast("Selected " + prettyName(b.dataset.use) + " — open the form where you want to use it, then click Save.");
+    });
     $$("[data-copy]").forEach(b => b.onclick = () => {
       navigator.clipboard?.writeText(b.dataset.copy).catch(() => {});
-      toast("Copied path: " + b.dataset.copy);
+      toast("Copied path: " + b.dataset.copy + " — paste it into any picture box's path field.");
     });
     $$("[data-mdel]").forEach(b => b.onclick = async () => {
       const [bucket, name] = b.dataset.mdel.split("|");
@@ -566,7 +582,7 @@ function bindPage() {
       try { const r = await api("/api/status", {}); out(r.text); }
       catch (e) { toast(e.message, true); }
     };
-    $("#preview-pub").onclick = () => window.open("/", "_blank");
+    $("#preview-pub").onclick = () => openSite();
     $("#commit-push").onclick = async () => {
       const message = $("#commit-message").value.trim();
       if (message.length < 3) return toast("Write a short description of your changes first.", true);
@@ -640,7 +656,7 @@ $("#login-form").onsubmit = async e => {
   catch (err) { toast(err.message, true); }
 };
 $("#logout").onclick = async () => { await api("/api/logout"); location.reload(); };
-$("#preview-site").onclick = () => window.open("/", "_blank");
+$("#preview-site").onclick = () => openSite();
 $("#menu-btn").onclick = () => {
   $("#sidebar").classList.toggle("sidebar--open");
   $("#sidebar-overlay").classList.toggle("sidebar-overlay--on");

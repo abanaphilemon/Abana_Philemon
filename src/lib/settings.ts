@@ -29,6 +29,7 @@ export function getSiteBrand() {
   return {
     name: (s.siteName || about?.title || "Abana Philemon O").trim(),
     headline: (s.tagline || about?.summary || "Cybersecurity. Fashion. Visuals.").trim(),
+    location: (s.location || about?.location || "").trim(),
     portraitUrl: portrait ? fileUrl(portrait) : "",
     about,
   };

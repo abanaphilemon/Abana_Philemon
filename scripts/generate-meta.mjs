@@ -1,9 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = process.cwd();
 const items = JSON.parse(fs.readFileSync(path.join(root, "src/published.json"), "utf8")).filter(i => i.published);
-const gh = process.env.GITHUB_REPOSITORY || "";
+let gh = process.env.GITHUB_REPOSITORY || "";
+if (!gh) {
+  try {
+    const remote = execFileSync("git", ["remote", "get-url", "origin"], { cwd: root, encoding: "utf8" }).trim();
+    const match = remote.match(/github\.com[:/]([^/]+)\/([^/.]+?)(?:\.git)?\/?$/);
+    if (match) gh = `${match[1]}/${match[2]}`;
+  } catch {}
+}
 const owner = gh.split("/")[0] || "";
 const repo = gh.split("/")[1] || "";
 const siteUrl = (process.env.PORTFOLIO_URL ||

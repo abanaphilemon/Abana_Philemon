@@ -17,8 +17,8 @@ h3{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.12}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:absolute;top:-100px;left:1rem;z-index:100;background:var(--y);color:var(--k);padding:.75rem 1.25rem;font-weight:700}
 .skip-link:focus{top:1rem}
-.shell{min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;width:100%}
+.shell{min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
+main{flex:1;width:100%;position:relative;z-index:1}
 .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--y)}
 .lead{font-size:clamp(1.05rem,1.7vw,1.4rem);font-weight:300;line-height:1.55;max-width:60ch;color:var(--w)}
 .meta{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin:.5rem 0}
@@ -45,6 +45,10 @@ main{flex:1;width:100%}
 .nav-toggle span{display:block;height:2px;background:var(--y);width:100%}
 
 /* 3D */
+.bg3d{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg3d__canvas,.bg3d__canvas canvas{width:100%;height:100%;display:block}
+.bg3d::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%)}
+.bg3d--off::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(255,213,0,.14),transparent 45%),radial-gradient(circle at 20% 80%,rgba(255,255,255,.07),transparent 45%)}
 .hero3d{position:relative;min-height:320px;flex:1;display:grid;place-items:center;overflow:hidden}
 .hero3d__canvas{position:absolute;inset:0}
 .hero3d__canvas canvas{width:100%!important;height:100%!important;display:block}
@@ -88,7 +92,7 @@ main{flex:1;width:100%}
 /* Grids & entries */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:clamp(1.5rem,3vw,2.75rem)}
 .grid--compact{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:clamp(1.25rem,2.5vw,2rem)}
-.entry{display:flex;flex-direction:column;background:var(--k);border-top:2px solid var(--y);min-width:0}
+.entry{display:flex;flex-direction:column;background:rgba(0,0,0,.88);border-top:2px solid var(--y);min-width:0}
 .entry--compact .entry__content{padding:1.1rem 0 0}
 .entry__content{padding:1.25rem 0 0;display:flex;flex-direction:column;gap:.45rem}
 .entry__type{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--y);font-weight:700}
@@ -127,7 +131,9 @@ main{flex:1;width:100%}
 .identity-hero--cybersecurity{background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(255,213,0,.05) 28px 29px)}
 .identity-hero--visuals{background:radial-gradient(circle at 80% 35%,rgba(255,255,255,.12),transparent 55%)}
 .identity-jump{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;padding:1rem var(--gutter);background:var(--y);color:var(--k);position:sticky;top:65px;z-index:30}
-.identity-jump a{color:var(--k);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.identity-jump a,.identity-jump button{color:var(--k);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:0;padding:0;text-align:left}
+.identity-jump a:hover,.identity-jump button:hover{opacity:.7}
+section[id]{scroll-margin-top:130px}
 .identity-rows{padding:0 var(--gutter) clamp(3rem,7vh,6rem);display:grid;gap:1px;background:var(--white-a);border-top:1px solid var(--white-a)}
 .identity-row{display:grid;grid-template-columns:1.2fr .8fr;min-height:380px;background:var(--k);color:var(--w);padding:clamp(2rem,5vw,4rem);align-items:center;gap:2rem}
 .identity-row>div:first-child{display:grid;gap:.9rem}
@@ -136,7 +142,7 @@ main{flex:1;width:100%}
 .identity-row--fashion .eyebrow{color:var(--k)}
 
 /* Footer */
-.footer{border-top:1px solid var(--y);background:var(--k);padding:clamp(3rem,7vh,5rem) var(--gutter) 1.5rem}
+.footer{position:relative;z-index:1;border-top:1px solid var(--y);background:linear-gradient(180deg,rgba(0,0,0,.86),var(--k) 45%);padding:clamp(3rem,7vh,5rem) var(--gutter) 1.5rem}
 .footer__top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:2rem;padding-bottom:3rem;border-bottom:1px solid var(--white-a)}
 .footer__top h2{margin:.6rem 0 1rem;font-size:clamp(2.4rem,6vw,5rem)}
 .footer__email{font-size:clamp(1.1rem,2.2vw,1.8rem);border-bottom:2px solid var(--y);padding-bottom:4px}

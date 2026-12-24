@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import Browser from "../components/Browser";
 import { byType } from "../lib/content";
-import { TYPE_LABELS, type ContentType } from "../lib/types";
+import { TYPE_LABELS, typeFromSlug, type ContentType } from "../lib/types";
 
 const INTROS: Partial<Record<ContentType, string>> = {
   Projects: "Work undertaken across disciplines — selected by identity, category, year and status.",
@@ -24,7 +24,7 @@ const INTROS: Partial<Record<ContentType, string>> = {
 
 export default function SectionPage() {
   const { slug } = useParams();
-  const key = (Object.keys(TYPE_LABELS).find(t => t.toLowerCase() === slug?.toLowerCase()) || "") as ContentType;
+  const key = typeFromSlug(slug);
   if (!key) return <div className="page"><h1>Not found</h1><p>That section does not exist. <Link to="/">Return home</Link>.</p></div>;
   const items = byType(key);
   const title = TYPE_LABELS[key];

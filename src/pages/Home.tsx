@@ -41,7 +41,7 @@ export default function Home() {
           {site.location && <p className="meta">{site.location}</p>}
           <div className="hero__actions">
             <Link className="btn" to="/identities">Explore identities →</Link>
-            <Link className="btn btn--ghost" to="/work/projects">View work</Link>
+            <Link className="btn btn--ghost" to="/projects">View work</Link>
           </div>
         </div>
         <Hero3D />
@@ -97,7 +97,7 @@ export default function Home() {
       <section className="block">
         <div className="block__head"><h2>Connect</h2><Link className="text-link" to="/contact">All contact links →</Link></div>
         <div className="contact-strip">
-          <a className="btn" href={site.email}>Email me ↗</a>
+          {site.email && <a className="btn" href={site.email}>Email me ↗</a>}
           {site.socials.map(s => <a key={s.id} className="btn btn--ghost" href={s.link} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}
         </div>
       </section>

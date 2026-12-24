@@ -42,6 +42,13 @@ export const TYPE_LABELS: Record<ContentType, string> = {
   Awards: "Awards & Recognition", Events: "Speaking & Events", Resume: "Resume / CV", Contact: "Contact",
 };
 
+export function typeFromSlug(slug?: string): ContentType | "" {
+  const wanted = (slug || "").toLowerCase();
+  return (Object.keys(TYPE_LABELS).find(t =>
+    t.toLowerCase() === wanted || TYPE_LABELS[t as ContentType].toLowerCase() === wanted
+  ) || "") as ContentType;
+}
+
 export const NAV = {
   main: ["Home", "Identities", "Work", "Expertise", "Insights", "More"] as const,
   Identities: ["Cybersecurity", "Fashion", "Visuals"],

@@ -217,115 +217,83 @@ Open `http://127.0.0.1:4321` in your browser (after running `npm run admin` or `
 ### Signing in and out
 
 - Enter your email and password, then click **Sign in**.
-- Click **Log out** in the top-right corner when finished.
-- To change your password: open the **Account** tab, type a new password (8+ characters), click **Change password**, then sign in again with the new one.
+- Click **Log out** at the bottom of the left menu when finished.
 
-### The six tabs
+### The left menu
 
-| Tab | Purpose |
+| Menu group | What you do there |
 | --- | --- |
-| **Add / Edit content** | Create or change any entry with simple forms, including its picture |
-| **Brand, names & logos** | Set your name and portrait, plus the name, logo, tagline and intro for each of your three businesses / startups |
-| **All entries** | See, edit, delete, or remove sample entries |
-| **Media library** | Upload, copy paths for, and delete files |
-| **Review & publish** | Validate, review changed files, commit, and push to GitHub |
-| **Account** | Change your local password |
+| **Your profile & logos** | Set your name, headline, location, personal photo, and the name, logo, tagline and intro for each of your three businesses / startups |
+| **Add to your website** | One page for each section (Projects, Products, About, Experience, Education, Certifications, Awards, Skills, Tools, Research, Publications, Articles, Events, Contact) with its own easy form and a list of entries you can Edit or Delete |
+| **Finish up** | **Picture library** (reuse or delete uploaded files) and **Publish changes** (check and publish online) |
 
-### Adding any entry (projects, products, skills, tools, research, publications, articles, education, certifications, awards, experience, events, contact, about)
+The **View website ↗** button at the top right opens your portfolio in a new browser tab at any time.
 
-1. Open the **Add / Edit content** tab.
-2. In **Section**, choose the type of entry (for example, `Projects`).
-3. Fill in **Title** (required) and **Short description** (the brief text shown in lists).
-4. Fill in **Full text** with the details. For each type this can mean:
-   - **Projects:** objective, approach and contribution, technologies, results.
-   - **Products:** features, what it does, how it was built.
-   - **Skills / Tools:** a short explanation of how you use it.
-   - **Research / Publications:** findings, abstract, venue.
-   - **Articles:** the full article text (separate paragraphs with a blank line).
-   - **Certifications:** issuer, credential details, date.
-   - **Awards:** what you won, awarding body, and any certificate PDF (award certificates go here, **not** under Certifications).
-   - **Experience:** role, organisation, dates, responsibilities and achievements.
-   - **Events:** talk title, event, location, role.
-    - **Projects / Products:** caption, objective, features or story behind the picture.
-   - **Resume / CV:** a note about the document, and attach your PDF.
-   - **Contact:** title (e.g. "Email" or "LinkedIn") and the actual `mailto:` or `https://` address in **External link**.
-   - **About:** put your name in **Title**, your headline in **Short description**, and your biography in **Full text**.
-   - Plain text works perfectly in **Full text**. If you want light formatting, a blank line starts a new paragraph, `- ` starts a bullet, `## ` starts a heading, `**text**` makes it bold, and `[link text](https://…)` adds a link. You never have to learn Markdown to use the dashboard.
-5. Optional fields: **Category**, **Date** (use the date picker), **Status**, **Proficiency / familiarity level**, **Issuer**, **Role**, **Location**, **Tags** (comma-separated), **External link**, **Repository link**, **Documentation link**.
-   - Links must start with `https://`, `http://`, or `mailto:`.
-6. Under **Identities \***, tick one or more: **Cybersecurity**, **Fashion**, **Visuals**, or **Other**. At least one must be ticked. Use **Other** when an entry does not belong to a specific identity.
-7. To add a picture (works for **every** section — projects, products, skills, education, experience, certificates, awards, about, contact…), either:
-   - choose a file under **Choose a picture for this entry (uploads automatically)** — the picture uploads straight away, its path appears in **Picture path**, and you see a preview; then click **Save entry**, **or**
-   - upload a file in the **Media library** tab and paste its path (e.g. `media/my-photo.jpg`) into **Picture path**.
-   Your picture then appears on the listing card, the entry's own detail page, and in your CV.
-8. Tick **Feature on homepage** if you want this entry in the homepage's featured and section highlights.
-9. Leave **Published** ticked to make it visible on the site, or untick it to save a **draft**. Drafts never appear on the public website.
-10. Click **Save entry**. A confirmation appears in the yellow bar at the top.
+### Adding any entry with a picture
+
+Every section has its own form written in plain language, so you only see the fields that matter there:
+
+1. Click a section in the left menu, for example **Projects**.
+2. **Choose a picture** in the picture box at the top of the form (click the box or drag a picture into it). Uploading starts straight away and you see a preview. PNG, JPG, WebP, GIF, SVG and AVIF work; certificates and reports can also be PDFs. You can also reuse a picture already in the **Picture library** from the dropdown under the box.
+3. Fill in the fields (the one marked `*` is required). Examples:
+   - **Projects:** project name, short description, full story, type, date, status, location/client, links.
+   - **Products:** product name, short description, features, status, link to view or buy.
+   - **About:** your name, headline, biography, location.
+   - **Experience / Education:** role or qualification, company or school, location, start and end dates, description, "I still work here".
+   - **Certifications / Awards:** name, issuer, date, certificate or award photo/PDF.
+   - **Skills / Tools:** name, description, proficiency level.
+   - **Research / Publications / Articles:** title, summary, full text, date, links.
+   - **Events:** event name, your role, venue, date, description.
+   - **Contact:** name (e.g. "Email" or "Instagram") and the actual `mailto:`, `https://` or `tel:` link.
+4. Tick one or more **identity buttons** on the right (**Cybersecurity**, **Fashion**, **Visuals**, **Other**). At least one must be ticked. Use **Other** when none apply.
+5. Leave **Show on homepage** and **Visible on website** ticked (untick **Visible on website** to save a hidden draft), then click **Save & show on website ✓**.
+
+A green message confirms the save, and the picture appears on the listing card, the homepage if featured, the entry's own page, and your CV. Below the form you see all entries in that section with thumbnails — click **Edit** to change anything (including the picture) or **Delete** to remove it. There is no "Gallery" section: pictures belong to your projects, products and other entries.
 
 ### Assigning an entry to one or more identities
 
-Tick multiple boxes under **Identities \*** (for example, both **Fashion** and **Visuals**). That single entry will then automatically appear in the global section, on the homepage if featured, and on both identity pages. No duplicate entry is created.
+Tick multiple identity buttons (for example, both **Fashion** and **Visuals**). That single entry then appears on the homepage (if featured), in its global section, and on both identity pages. No duplicate entry is created.
 
 ### Linking a product to a project
 
-1. In the **Products** entry, type the project's **exact title** into **Related entry title** (you can pick it from the suggestion list).
+1. In the **Products** form, type the project's **exact title** into **Connected project** (suggestions appear as you type).
 2. Save both entries.
-3. On the website, the project and product now show a clickable **Related:** link to each other, and the product's detail page links back to the project.
+3. On the website, the project and product now link to each other with a **Related:** section.
 
 ### Featuring content on the homepage
 
-Tick **Feature on homepage** on any entry and keep **Published** ticked. Featured entries appear in the homepage blocks for their section (up to a sensible limit per section) and in the featured overview. Untick it to remove them from the homepage without deleting the entry.
+Leave **Show on homepage** ticked and **Visible on website** ticked. Featured entries appear in the homepage blocks for their section. Untick it to remove them from the homepage without deleting the entry.
 
-### Saving drafts, previewing, and deleting safely
+### Previewing and deleting safely
 
-- **Draft:** untick **Published**, then **Save entry**. It stays in `content/content.json` but is excluded from `src/published.json`, so visitors cannot see it. To publish later, click **Edit** in **All entries**, tick **Published**, and save.
-- **Preview:** click **Preview public site** (or **Preview public site** in the Review & publish tab) to open your local website in a new browser tab. Check how everything looks before publishing to GitHub.
-- **Delete:** go to **All entries**, find the entry, and click **Delete**. You must confirm in a pop-up first. Deletion cannot be undone from the dashboard, but you can restore earlier versions from GitHub (section J).
-- **Sample content:** the project starts with clearly labelled **Sample** entries so you can see how everything works. In **All entries**, click **Remove all sample content** and confirm to delete every sample entry in one go. Your own entries are kept. You can also edit or delete samples individually.
+- **Preview:** click **View website ↗** at the top right (or in **Publish changes**) to open your local website in a new tab.
+- **Delete:** click **Delete** on any entry card and confirm in the pop-up. Deletion cannot be undone from the editor, but you can restore earlier versions from GitHub (section J).
+- **Sample content:** the project starts with **Sample** entries so you can see how everything works. In any section, click **Remove sample content** and confirm to delete all samples in one go. Your own entries are kept.
 
 ### Uploading your photo and your three businesses' names & logos
 
-Your cybersecurity, fashion and visuals practices are treated as three distinct businesses / startups, each with its own **name, logo, tagline and intro**. Set them up once from the **Brand, names & logos** tab:
+Your cybersecurity, fashion and visuals practices are treated as three distinct businesses / startups, each with its own **name, logo, tagline and intro**. Set them up once from **Your profile & logos**:
 
-1. Open the **Brand, names & logos** tab in the dashboard.
-2. Type your own name in **Your name / portfolio name** and your headline in **Headline / tagline**.
-3. Under **Your photo / portrait (uploads automatically…)**, click **Choose file** and pick your picture. It uploads right away and shows a preview. (PNG, JPG, WebP, GIF or SVG; keep it under 25 MB.)
-4. For each of the three cards — **Cybersecurity**, **Fashion**, **Visuals**:
-   - fill in **Business / startup name** (this replaces the plain word "Cybersecurity", "Fashion" or "Visuals" across the homepage, identity pages and CV),
-   - fill in **Tagline** and **Intro / about this business**,
-   - under **Upload this business's logo**, click **Choose file** and select that business's logo (PNG, JPG, WebP or SVG — transparent PNG or SVG works best). It uploads automatically and shows a preview.
-5. Click **Save brand & logos** at the bottom.
+1. In **1. Your profile**, enter your name, headline and **Where are you based?** (shown on the homepage and CV), then click the photo box to upload your portrait. It uploads straight away and shows a preview.
+2. In each of the three business cards (**Cybersecurity**, **Fashion**, **Visuals**):
+   - enter **Business / startup name** (this replaces the plain word "Cybersecurity", "Fashion" or "Visuals" on the homepage, identity pages and CV),
+   - enter a **Short tagline** and **About this business**,
+   - click the logo box to upload that business's logo (transparent PNG or SVG works best).
+3. Click **Save profile & logos**.
 
-Your portrait now shows beside your name on the homepage, in the navigation bar and header, and on your CV. Each business name and logo shows on the homepage's **Identities** panels, on `/identities`, on that identity's own page, and on the matching CV version. You can replace any photo or logo at any time by choosing a new file and clicking **Save brand & logos** again.
+Your portrait shows beside your name on the homepage, in the navigation bar and on your CV. Each business name and logo shows on the homepage's **Identities** panels, on `/identities`, on that identity's page, and on the matching CV version. To replace a photo or logo later, click the box, choose a new file, and click **Save profile & logos** again.
 
-**Adding pictures to entries:** open **Add / Edit content**, create or edit an entry, and choose a file under **Choose a picture for this entry (uploads automatically)**. Save the entry and its picture appears on the site's listing pages, its detail page and your CV. There is no "Gallery" section — pictures belong to the projects, products, education, experience, certificates, awards, about and other entries themselves.
+### Reusing pictures from the Picture library
 
-### Uploading images, documents, and other media
-
-1. Open the **Media library** tab.
-2. Choose the **Folder**:
-   - `media` — images, short videos, PDFs and documents used by entries.
-   - `models` — 3D model files (advanced use).
-   - `textures` — 3D texture images (advanced use).
-   - `documents` — CVs and other documents.
-3. Click **Choose file** and select the file from your computer.
-4. Click **Upload file**.
-5. Copy the path shown (for example `media/1760000000-my-photo.jpg`) — there is also a **Copy path** button that pastes it straight into the entry form's **Picture path** field.
-6. In **Add / Edit content**, paste that path into **Picture path**, then save the entry.
-
-**Replacing an image:** choose a new file in the entry form (or in **Brand, names & logos** for your portrait / a logo) and save. If you want to remove the old file, open **Media library** and click **Delete** next to it (the dashboard blocks deletion while an entry still uses it). See `ASSET_GUIDE.md` for dimensions and file sizes.
+Every picture you upload anywhere is listed under **Picture library** with a preview. From there you can click **Use in form** and then open the section where you want it, **Copy path** and paste it into the path field under any picture box, or delete unused files (a file used by an entry or logo cannot be deleted until it is replaced). To reuse one in an entry, open the entry's form and choose it from **Reuse an uploaded picture** under the picture box. See `ASSET_GUIDE.md` for recommended picture sizes.
 
 ### Publishing changes
 
-Follow the numbered steps in the **Review & publish** tab:
+Your changes are saved on this computer and appear immediately in **View website**. To put them online (see `DEPLOYMENT_GUIDE.md` to connect GitHub first):
 
-1. Click **1. Validate content**. If any published entry has a missing required field, a bad link, or a missing file, the problem is listed — fix it in **Add / Edit content** first.
-2. Click **2. Show changed files** to review exactly which files were changed.
-3. Optionally click **Preview public site** to check the local site once more.
-4. In **3. Describe your changes**, type a short message such as `Added two new projects and updated CV`.
-5. Choose one of two buttons:
-   - **Commit locally only** — saves a version on your computer (nothing sent to GitHub yet).
-   - **Commit & push to GitHub** — tick **I confirm I want to push these changes to GitHub**, then click the button and confirm the pop-up. Only then is anything sent to GitHub.
+1. Open **Publish changes** and click **Check now** to validate every published entry.
+2. Click **See changed files** to review what changed, and **View website** to check the result.
+3. Type a short description (e.g. `Added my portrait, business logos and three projects`), tick **I confirm I want to publish these changes to GitHub**, and click **Publish to GitHub ↑**.
 
 **Nothing is ever pushed automatically.** GitHub Actions then builds and deploys your public site within a few minutes (section G).
 
@@ -335,11 +303,11 @@ Follow the numbered steps in the **Review & publish** tab:
 
 See `ASSET_GUIDE.md` for the complete asset reference (folders, formats, dimensions, aspect ratios, sizes, naming, and safe replacement). Summary:
 
-- **Homepage portrait, business logos, and project / product / certificate images:** upload through the dashboard's **Brand, names & logos** tab (portrait and logos) or the **Add / Edit content** tab (any entry's picture). Files land in `public/media/`.
+- **Homepage portrait, business logos, and project / product / certificate images:** upload through the editor's **Your profile & logos** page (portrait and logos) or any section's picture box. Files land in `public/media/`.
 - **Videos:** short `.mp4` or `.webm` files (up to 25 MB) can be uploaded the same way. For long or large videos, host them externally (e.g. YouTube/Vimeo) and paste the link into **External link**.
 - **Documents and CV:** upload `.pdf` (recommended) to `public/documents/` or `public/media/` and attach it to the **Resume / CV** entry.
 - **3D models and textures:** `public/models/` and `public/textures/` are provided for `.glb`/`.gltf`/`.obj` models and `.png`/`.jpg`/`.webp` textures. The current hero 3D objects are **generated procedurally with Three.js** in `src/components/Hero3D.tsx` (so the site looks complete without any large downloads or external model files). Loading a custom `.glb` into the hero is an optional advanced change for a developer — it is **not** needed for normal content management.
-- **Never delete a file that an entry still uses** without first changing that entry's **Media path**; otherwise the image will not appear. Deleting a used file is also blocked in the dashboard.
+- **Never delete a file that an entry still uses** without first changing that entry's picture; otherwise the image will not appear. Deleting a used file is also blocked in the editor.
 
 ---
 
@@ -466,7 +434,7 @@ You do **not** need to edit `vite.config.ts` when changing repository names. If 
 
 1. Open the project folder in VS Code.
 2. Open a terminal and start the dashboard: `npm run admin` (or `npm run start` for both).
-3. Open `http://127.0.0.1:4321`, sign in, and make your changes in **Add / Edit content** or **Media library**.
+3. Open `http://127.0.0.1:4321`, sign in, and make your changes in the section pages, **Your profile & logos**, or **Picture library**.
 4. Click **Preview public site** (`http://localhost:5173`) and check the new content, images, and filters.
 5. Open the **Review & publish** tab:
    - click **1. Validate content**
@@ -504,7 +472,7 @@ You do **not** need to edit `vite.config.ts` when changing repository names. If 
 | **"Port already in use" / dashboard not opening** | Another copy of the site or dashboard is already running. Check your open terminals — Vite may have moved to `http://localhost:5174`. For the dashboard, close the other `npm run admin` terminal, or change the port by running `ADMIN_PORT=4322 npm run admin` (Linux/macOS) / `set ADMIN_PORT=4322 && npm run admin` (Windows Command Prompt) and opening `http://127.0.0.1:4322`. |
 | **Dashboard shows "Please sign in again"** | Your 14-day local session expired. Sign in again with your email and password. If you forgot the password, delete `.admin/auth.json` while the dashboard is stopped and restart it to create a new account. |
 | **Dashboard refuses to open from another device or address** | This is intentional: it binds to `127.0.0.1` only and rejects other host headers for your safety. Use it on the owner's computer. |
-| **Images or logos not appearing** | Make sure you clicked **Save entry** or **Save brand & logos** after uploading. Check that the **Picture path** / **Logo path** matches a file in **Media library** (e.g. `media/1234-photo.jpg`), that the file still exists, and that it is an image format (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.avif`). Upload it again if needed. |
+| **Images or logos not appearing** | Make sure you saw "Picture ready" and then clicked **Save & show on website** or **Save profile & logos**. Check the file appears in **Picture library** (in `public/media/`) and is an image format (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.avif`). If you are viewing the built `dist/` site instead of the live preview (`http://localhost:5173`), run `npm run build` to include new uploads. |
 | **"Link must start with https:// or mailto:"** | Add `https://` at the start of external links, or `mailto:` for email addresses. |
 | **"Related title does not match any existing entry"** | The **Related entry title** must be spelled **exactly** like the other entry's **Title**, with matching capitalisation. Pick it from the suggestion list. |
 | **GitHub authentication errors on push** | Use a Personal Access Token with the `repo` scope as your password (section F). Windows users can use Git Credential Manager. |

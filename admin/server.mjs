@@ -17,11 +17,14 @@ const PUBLISHED_FILE = path.join(ROOT, "src/published.json");
 const SETTINGS_FILE = path.join(ROOT, "content/settings.json");
 const PUBLISHED_SETTINGS_FILE = path.join(ROOT, "src/settings.json");
 const MEDIA_ROOTS = { media: "public/media", models: "public/models", textures: "public/textures", documents: "public/documents" };
+const PUBLIC_DIR = path.join(ROOT, "public");
+const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".avif": "image/avif", ".mp4": "video/mp4", ".webm": "video/webm", ".pdf": "application/pdf", ".txt": "text/plain; charset=utf-8", ".doc": "application/msword", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".obj": "text/plain; charset=utf-8" };
 const TYPES = ["Projects", "Products", "Skills", "Tools", "Research", "Publications", "Articles", "About", "Experience", "Education", "Certifications", "Awards", "Events", "Contact"];
 const IDENTITIES = ["Cybersecurity", "Fashion", "Visuals", "Other"];
 const BRAND_IDENTITIES = ["Cybersecurity", "Fashion", "Visuals"];
 const EXTS = { media: ["png","jpg","jpeg","webp","gif","svg","avif","mp4","webm","pdf","docx","doc","txt"], models: ["glb","gltf","obj"], textures: ["png","jpg","jpeg","webp"], documents: ["pdf","docx","doc","txt"] };
 const MAX_UPLOAD = 25 * 1024 * 1024;
+const SITE_URL = process.env.SITE_URL || "http://localhost:5173/";
 
 const readJson = (f, d) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : d;
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2)); };
@@ -41,11 +44,16 @@ function readSettings() {
     identities: Object.fromEntries(BRAND_IDENTITIES.map(n => [n, { ...emptyBrand(), ...(s.identities?.[n] || {}) }])),
   };
 }
+function resolvePublic(f) {
+  if (!f || /^https?:\/\//i.test(f)) return null;
+  const full = path.resolve(PUBLIC_DIR, String(f).replace(/^\/+/, ""));
+  const rel = path.relative(PUBLIC_DIR, full);
+  return rel.startsWith("..") || path.isAbsolute(rel) ? null : full;
+}
 function validFilePath(f) {
-  if (!f) return true;
-  if (/^https?:\/\//i.test(f)) return true;
-  const resolved = path.join(ROOT, "public", String(f).replace(/^\//, ""));
-  return resolved.startsWith(path.join(ROOT, "public")) && fs.existsSync(resolved);
+  if (!f || /^https?:\/\//i.test(f)) return true;
+  const resolved = resolvePublic(f);
+  return !!resolved && fs.existsSync(resolved) && fs.statSync(resolved).isFile();
 }
 function syncPublished() {
   const all = readJson(DB_FILE, []);
@@ -67,8 +75,8 @@ function validateItem(item, all) {
     if (item[k] && !/^\d{4}-\d{2}-\d{2}$/.test(item[k])) errs.push(`${k} must be in YYYY-MM-DD format.`);
   }
   if (item.file && !/^https?:\/\//i.test(item.file)) {
-    const resolved = path.join(ROOT, "public", item.file.replace(/^\//, ""));
-    if (!resolved.startsWith(path.join(ROOT, "public")) || !fs.existsSync(resolved)) errs.push(`Attached file "${item.file}" is missing. Upload it again or clear the field.`);
+    const resolved = resolvePublic(item.file);
+    if (!resolved || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) errs.push(`Attached file "${item.file}" is missing. Upload it again or clear the field.`);
   }
   if (item.related) {
     const exists = all.some(i => i.id !== item.id && i.title.toLowerCase() === item.related.toLowerCase());
@@ -127,11 +135,17 @@ http.createServer(async (req, res) => {
         res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
         return res.end(fs.readFileSync(path.join(ROOT, file)));
       }
+      if (Object.keys(MEDIA_ROOTS).some(b => url === `/${b}` || url.startsWith(`/${b}/`))) {
+        const full = resolvePublic(url.slice(1));
+        if (!full || !fs.existsSync(full) || !fs.statSync(full).isFile()) return send(res, { error: "File not found." }, 404);
+        res.writeHead(200, { "content-type": MIME[path.extname(full).toLowerCase()] || "application/octet-stream", "cache-control": "no-store" });
+        return res.end(fs.readFileSync(full));
+      }
       if (url === "/api/state") {
         const auth = readJson(AUTH_FILE, null);
         const logged = getSession(req);
         const { all } = syncPublished();
-        return send(res, { setup: !auth, logged, email: logged ? auth?.email : undefined, items: logged ? all : [], media: logged ? listFiles() : [], types: TYPES, identities: IDENTITIES, brandIdentities: BRAND_IDENTITIES, settings: logged ? readSettings() : defaultSettings() });
+        return send(res, { setup: !auth, logged, email: logged ? auth?.email : undefined, items: logged ? all : [], media: logged ? listFiles() : [], types: TYPES, identities: IDENTITIES, brandIdentities: BRAND_IDENTITIES, settings: logged ? readSettings() : defaultSettings(), siteUrl: SITE_URL });
       }
       return send(res, { error: "Not found." }, 404);
     }
@@ -174,7 +188,7 @@ http.createServer(async (req, res) => {
       return send(res, { ok: true, message: "Password changed." });
     }
     const { all } = syncPublished();
-    if (url === "/api/state") return send(res, { setup: false, logged: true, email: auth.email, items: all, media: listFiles(), types: TYPES, identities: IDENTITIES, brandIdentities: BRAND_IDENTITIES, settings: readSettings() });
+    if (url === "/api/state") return send(res, { setup: false, logged: true, email: auth.email, items: all, media: listFiles(), types: TYPES, identities: IDENTITIES, brandIdentities: BRAND_IDENTITIES, settings: readSettings(), siteUrl: SITE_URL });
 
     if (url === "/api/settings") {
       const incoming = body.settings || {};
@@ -219,7 +233,12 @@ http.createServer(async (req, res) => {
       const full = path.join(ROOT, MEDIA_ROOTS[bucket], name);
       if (!fs.existsSync(full)) throw Error("File not found.");
       const webPath = `${bucket}/${name}`;
-      const usedBy = all.filter(i => i.file === webPath || i.file === `media/${name}`).map(i => i.title);
+      const s = readSettings();
+      const profilePaths = [s.profilePhoto, ...BRAND_IDENTITIES.map(n => s.identities[n].logo)].filter(Boolean);
+      const usedBy = [
+        ...all.filter(i => i.file === webPath || i.file === `media/${name}`).map(i => i.title),
+        ...profilePaths.filter(p => p === webPath || p === `media/${name}`).map(() => "Profile or business logo"),
+      ];
       if (usedBy.length) throw Error(`Cannot delete: used by ${usedBy.join(", ")}.`);
       fs.unlinkSync(full);
       return send(res, { ok: true });
@@ -227,17 +246,6 @@ http.createServer(async (req, res) => {
     if (url === "/api/save") {
       const item = { ...body };
       delete item.upload;
-      if (item.upload) {
-        const ext = String(item.upload.name || "").split(".").pop().toLowerCase();
-        if (!EXTS.media.includes(ext)) throw Error("Unsupported upload file type.");
-        const buf = Buffer.from(item.upload.data, "base64");
-        if (buf.length > MAX_UPLOAD) throw Error("File is larger than 25 MB.");
-        const clean = String(item.upload.name).replace(/[^a-zA-Z0-9._-]/g, "-").slice(0, 90);
-        const name = `${Date.now()}-${clean}`;
-        fs.mkdirSync(path.join(ROOT, "public/media"), { recursive: true });
-        fs.writeFileSync(path.join(ROOT, "public/media", name), buf);
-        item.file = `media/${name}`;
-      }
       item.id = item.id || crypto.randomUUID();
       item.published = !!item.published;
       item.featured = !!item.featured;

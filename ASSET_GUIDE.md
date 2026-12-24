@@ -1,6 +1,6 @@
 # Asset Guide — Images, Video, Documents, 3D & Textures
 
-All website media lives inside `public/`. Upload files through the **Media library** tab of the local dashboard (recommended for non-technical use), or use **Attach an image, video or document** directly in an entry form. Uploaded files are automatically given a timestamped filename such as `media/1760000000-studio-portrait.jpg` to prevent accidental overwrites.
+All website media lives inside `public/`. Upload files directly in any section's picture box or on **Your profile & logos**, or through the **Picture library** page of the local editor. Uploaded files are automatically given a timestamped filename such as `media/1760000000-studio-portrait.jpg` to prevent accidental overwrites.
 
 ## Folder paths and supported formats
 
@@ -33,7 +33,7 @@ Images are displayed with `object-fit: cover` inside responsive frames, so cente
 - Use lowercase letters, numbers, hyphens, and underscores only: `noir-capsule-01.webp`, `cv-2026.pdf`.
 - Avoid spaces, capital letters, and special characters (the dashboard sanitises uploaded names automatically, but clean names are easier to recognise).
 - Include a short descriptive name and an optional version or date: `studio-portrait-2026.webp`.
-- Do not rely on replacing a file with the same name: uploads are timestamped, so you update an entry by changing its **Media path** instead.
+- Do not rely on replacing a file with the same name: uploads are timestamped, so you update an entry by choosing a new picture in its form and saving.
 
 ## Replacing an existing asset without breaking the website
 
