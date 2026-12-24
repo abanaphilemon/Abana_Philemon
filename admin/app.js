@@ -307,7 +307,7 @@ function render() {
   else if (view === "media") main.innerHTML = mediaHtml();
   else if (view === "publish") main.innerHTML = publishHtml();
   else main.innerHTML = sectionHtml(view);
-  state.pickPath = null;
+  if (view === "profile" || SECTIONS[view]?.cover) state.pickPath = null;
   bindUploads();
   bindPage();
 }
@@ -599,7 +599,8 @@ function bindPage() {
     $$("[data-id-chip]").forEach(b => b.onclick = () => b.classList.toggle("chip--on"));
     $("#new-entry").onclick = () => { editingId = null; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
     $("#clear-form").onclick = () => { editingId = null; render(); };
-    $("#cancel-edit").onclick = () => { editingId = null; render(); };
+    const cancel = $("#cancel-edit");
+    if (cancel) cancel.onclick = () => { editingId = null; render(); };
     const still = $("#still-working");
     if (still) still.onchange = () => {
       const statusField = $("#section-form [name='status']");
