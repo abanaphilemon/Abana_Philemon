@@ -25,50 +25,6 @@
     "sample": true
   },
   {
-    "id": "proj-cyber-1",
-    "type": "Projects",
-    "title": "Secure Access Audit",
-    "summary": "A sample cybersecurity project showing how projects appear on the site.",
-    "body": "Objective: Review access controls and reduce exposure.\n\nApproach: Mapped assets, tested permissions, documented risks, and proposed remediations.\n\nResults: Clearer access policies and a prioritized action plan.",
-    "category": "Security Assessment",
-    "date": "2025-11-10",
-    "status": "Completed",
-    "level": "",
-    "identities": [
-      "Cybersecurity"
-    ],
-    "featured": true,
-    "published": true,
-    "file": "",
-    "link": "",
-    "repo": "",
-    "related": "",
-    "tags": "security, audit",
-    "sample": true
-  },
-  {
-    "id": "prod-cyber-1",
-    "type": "Products",
-    "title": "Security Checklist Toolkit",
-    "summary": "A sample digital product related to the Secure Access Audit project.",
-    "body": "Features:\n- Practical security checks\n- Clear reporting format\n- Easy-to-follow remediation steps",
-    "category": "Digital Tool",
-    "date": "2025-12-01",
-    "status": "Live",
-    "level": "",
-    "identities": [
-      "Cybersecurity"
-    ],
-    "featured": true,
-    "published": true,
-    "file": "",
-    "link": "https://example.com",
-    "repo": "",
-    "related": "Secure Access Audit",
-    "tags": "toolkit, security",
-    "sample": true
-  },
-  {
     "id": "proj-fashion-1",
     "type": "Projects",
     "title": "Noir Capsule Collection",
@@ -444,29 +400,39 @@
     ]
   },
   {
-    "type": "Projects",
-    "title": "philemon",
-    "category": "",
-    "date": "",
-    "endDate": "",
-    "status": "",
-    "level": "",
-    "issuer": "",
-    "role": "",
-    "location": "",
-    "related": "",
-    "link": "",
-    "repo": "",
-    "docLink": "",
-    "tags": "",
+    "id": "2c6e5ae7-7717-4144-b25e-f6de23dfe245",
+    "file": "media/1798107522465-WhatsApp-Image-2026-09-24-at-7.26.37-AM.jpeg",
+    "title": "ABANA",
     "summary": "",
     "body": "",
-    "file": "",
+    "category": "",
+    "date": "",
+    "status": "",
+    "location": "",
+    "link": "",
+    "related": "",
+    "tags": "",
+    "repo": "",
+    "docLink": "",
     "featured": true,
     "published": true,
-    "id": "fc1bc11c-7349-4892-bab0-44afe3a47a83",
+    "type": "Projects",
     "identities": [
       "Cybersecurity"
+    ]
+  },
+  {
+    "id": "a2b02b54-c9fe-4d36-aeae-5f549ff1b629",
+    "title": "Email",
+    "link": "mailto:abanaphilemon@gmail.com",
+    "category": "Primary",
+    "location": "",
+    "summary": "",
+    "featured": false,
+    "published": true,
+    "type": "Contact",
+    "identities": [
+      "Other"
     ]
   }
 ]
