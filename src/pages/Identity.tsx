@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import Hero3D from "../components/Hero3D";
 import Browser from "../components/Browser";
 import { byIdentity, byTypeAndIdentity } from "../lib/content";
-import { CV_INFO, type CvVersion } from "../lib/cv";
 import { IDENTITY_INFO, type Identity as IdentityType } from "../lib/types";
 import { getBrand } from "../lib/settings";
 
@@ -21,21 +20,18 @@ export default function IdentityPage() {
   const experience = byTypeAndIdentity("Experience", name);
   const certifications = byTypeAndIdentity("Certifications", name);
   const awards = byTypeAndIdentity("Awards", name);
-  const version = name as CvVersion;
-
   return (
     <div className="page">
       <section className={`identity-hero identity-hero--${name.toLowerCase()}`}>
         <div>
           <p className="eyebrow">Identity / {brand.accent}</p>
           <div className="identity-hero__brand">
-            {brand.logoUrl && <img className="identity-hero__logo" src={brand.logoUrl} alt={`${brand.name} logo`} />}
             <h1>{brand.name}</h1>
           </div>
           <p className="identity-hero__tag">{brand.tagline}</p>
           <p className="lead">{brand.intro}</p>
           <div className="hero__actions">
-            <Link className="btn" to={`/resume?version=${version}`}>Download {CV_INFO[version].label} ↓</Link>
+            <Link className="btn" to="/resume">Download CV ↓</Link>
             <Link className="btn btn--ghost" to="/contact">Work with me →</Link>
           </div>
         </div>

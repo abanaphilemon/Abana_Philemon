@@ -1,4 +1,4 @@
-import { all, isImage } from "./content";
+import { all } from "./content";
 import { getSiteBrand } from "./settings";
 export function getSite() {
   const brand = getSiteBrand();
@@ -7,7 +7,6 @@ export function getSite() {
   const email = contacts.find(c => /mailto:/i.test(c.link))?.link || "";
   const phone = contacts.find(c => /tel:/i.test(c.link))?.link || "";
   const location = brand.location || contacts.find(c => c.location)?.location || "";
-  const portrait = brand.portraitUrl || all.find(i => i.featured && isImage(i.file))?.file || "";
   const socials = contacts.filter(c => /^https?:/i.test(c.link));
   return {
     name: brand.name,
@@ -16,7 +15,7 @@ export function getSite() {
     email,
     phone,
     location,
-    portrait,
+    portrait: brand.portraitUrl,
     socials,
     contacts,
     about,

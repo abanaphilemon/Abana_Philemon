@@ -20,7 +20,6 @@ export default function IdentitiesIndex() {
               <div>
                 <span className="eyebrow">0{i + 1} · {brand.accent}</span>
                 <div className="identity-row__brand">
-                  {brand.logoUrl && <img className="identity-row__logo" src={brand.logoUrl} alt={`${brand.name} logo`} />}
                   <h2>{brand.name}</h2>
                 </div>
                 {brand.tagline && <p className="identity-row__tag">{brand.tagline}</p>}

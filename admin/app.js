@@ -421,7 +421,6 @@ function profileHtml() {
           <div class="form-grid">
             <label class="field"><span>Business / startup name</span><input name="brand.${n}.name" value="${esc(b.name)}" placeholder="e.g. ${esc(n)} Studio"></label>
             <label class="field"><span>Short tagline</span><input name="brand.${n}.tagline" value="${esc(b.tagline)}" placeholder="e.g. Defend. Analyze. Strengthen."></label>
-            <div class="field field--full"><span>Logo for ${esc(n)}</span>${uploader(`brand.${n}.logo`, { label: "Click to choose this business's logo or drag it here", hint: "PNG, JPG, WebP or SVG — transparent PNG or SVG looks best", value: b.logo })}</div>
             <label class="field field--full"><span>About this business</span><textarea name="brand.${n}.intro" placeholder="Introduce this business, what it offers and who it serves…">${esc(b.intro)}</textarea></label>
           </div>
         </section>`;
@@ -543,7 +542,7 @@ function bindPage() {
       };
       for (const n of state.brandIdentities || BRANDS) {
         settings.identities[n] = {
-          name: f[`brand.${n}.name`].value.trim(), logo: f[`brand.${n}.logo`].value.trim(),
+          name: f[`brand.${n}.name`].value.trim(),
           tagline: f[`brand.${n}.tagline`].value.trim(), intro: f[`brand.${n}.intro`].value.trim()
         };
       }

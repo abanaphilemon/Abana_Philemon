@@ -5,7 +5,6 @@ import ItemCard from "../components/ItemCard";
 import { byType, featured, sortItems } from "../lib/content";
 import { getSite } from "../lib/site";
 import { IDENTITIES, TYPE_LABELS, type ContentType } from "../lib/types";
-import { CV_INFO, CV_VERSIONS } from "../lib/cv";
 import { getBrand } from "../lib/settings";
 import { fileUrl } from "../lib/content";
 
@@ -56,7 +55,6 @@ export default function Home() {
               <Reveal key={id} delay={idx * 0.08} className="identity-panel-wrap">
                 <Link className={`identity-panel identity-panel--${id.toLowerCase()}`} to={"/" + id.toLowerCase()}>
                   <span className="identity-panel__num">0{idx + 1} · {id}</span>
-                  {brand.logoUrl && <img className="identity-panel__logo" src={brand.logoUrl} alt={`${brand.name} logo`} />}
                   <span className="identity-panel__title">{brand.name}</span>
                   <span className="identity-panel__tag">{brand.tagline}</span>
                   <span className="identity-panel__arrow" aria-hidden="true">↗</span>
@@ -86,13 +84,13 @@ export default function Home() {
 
       <Block type="Education" title="Education" max={2} />
       <Block type="Experience" title="Experience highlights" max={2} />
-      <section className="block">
-        <div className="block__head"><h2>Download your CV</h2><Link className="text-link" to="/resume">Open CV builder →</Link></div>
-        <p className="lead" style={{ marginBottom: "1.5rem" }}>A designed PDF generated from everything published here — about, contact, education, experience, skills, certifications, awards, projects and images.</p>
-        <div className="contact-strip">
-          {CV_VERSIONS.map(v => <Link key={v} className="btn btn--ghost" to={`/resume?version=${v}`}>{CV_INFO[v].label} ↓</Link>)}
-        </div>
-      </section>
+        <section className="block">
+          <div className="block__head"><h2>Curriculum Vitae</h2><Link className="text-link" to="/resume">Open CV →</Link></div>
+          <p className="lead" style={{ marginBottom: "1.5rem" }}>A clean, print-ready CV built only from your real education, experience, skills and contact details.</p>
+          <div className="contact-strip">
+            <Link className="btn btn--ghost" to="/resume">Download CV ↓</Link>
+          </div>
+        </section>
 
       <section className="block">
         <div className="block__head"><h2>Connect</h2><Link className="text-link" to="/contact">All contact links →</Link></div>

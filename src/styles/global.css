@@ -186,22 +186,14 @@ section[id]{scroll-margin-top:130px}
 .entry__body h2,.entry__body h3,.entry__body h4{font-size:1.15rem;margin:1rem 0 .5rem;letter-spacing:0}
 .entry__body code{background:rgba(255,213,0,.15);padding:.1rem .35rem}
 
-/* Branding & logos */
+/* Portraits */
 .brand__avatar{width:28px;height:28px;object-fit:cover;border:1px solid var(--y);display:block}
 .hero__identity{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem);flex-wrap:wrap}
 .hero__portrait{width:clamp(72px,9vw,120px);height:clamp(72px,9vw,120px);object-fit:cover;border:3px solid var(--y)}
-.identity-panel__logo,.identity-row__logo,.identity-hero__logo{max-height:64px;max-width:160px;width:auto;object-fit:contain;margin-bottom:.75rem;display:block}
-.identity-panel__logo{max-height:58px;background:rgba(255,255,255,.92);padding:.35rem .55rem;border:1px solid var(--y)}
-.identity-panel--fashion .identity-panel__logo{background:#000;border-color:#000}
-.identity-row__brand{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 .identity-row__brand h2{margin:0}
-.identity-row__logo{max-height:76px;background:rgba(255,255,255,.92);padding:.4rem .7rem}
-.identity-row--fashion .identity-row__logo{background:#000}
 .identity-row__tag{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--y)}
 .identity-row--fashion .identity-row__tag{color:var(--k)}
-.identity-hero__brand{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 .identity-hero__brand h1{margin:0}
-.identity-hero__logo{max-height:90px;background:rgba(255,255,255,.94);padding:.5rem .75rem}
 .identity-hero__tag{font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--y)}
 .footer__brand{display:flex;align-items:center;gap:.6rem}
 .footer__brand img{width:26px;height:26px;object-fit:cover;border:1px solid var(--y)}
