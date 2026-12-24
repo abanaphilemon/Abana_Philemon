@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Hero3D from "../components/Hero3D";
 import { byIdentity } from "../lib/content";
 import { IDENTITIES } from "../lib/types";
 import { getBrand } from "../lib/settings";
@@ -26,7 +25,6 @@ export default function IdentitiesIndex() {
                 <p>{brand.intro}</p>
                 <p className="meta">{name} · {byIdentity(name).length} published entries</p>
               </div>
-              <Hero3D variant={name.toLowerCase() as "cybersecurity" | "fashion" | "visuals"} />
             </Link>
           );
         })}

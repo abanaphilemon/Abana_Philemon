@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import Hero3D from "../components/Hero3D";
+import HeroPortrait from "../components/HeroPortrait";
 import Reveal from "../components/Reveal";
 import ItemCard from "../components/ItemCard";
 import { byType, featured, sortItems } from "../lib/content";
 import { getSite } from "../lib/site";
 import { IDENTITIES, TYPE_LABELS, type ContentType } from "../lib/types";
 import { getBrand } from "../lib/settings";
-import { fileUrl } from "../lib/content";
 
 function Block({ type, title, max = 3 }: { type: ContentType; title?: string; max?: number }) {
   const items = byType(type).filter(i => i.featured).slice(0, max);
@@ -33,7 +32,6 @@ export default function Home() {
         <div className="hero__copy">
           <p className="eyebrow">Cybersecurity · Fashion · Visuals</p>
           <div className="hero__identity">
-            {site.portrait && <img className="hero__portrait" src={fileUrl(site.portrait)} alt={site.name} />}
             <h1>{site.name}</h1>
           </div>
           <p className="hero__lead">{site.headline}</p>
@@ -43,7 +41,7 @@ export default function Home() {
             <Link className="btn btn--ghost" to="/projects">View work</Link>
           </div>
         </div>
-        <Hero3D />
+        <HeroPortrait />
       </section>
 
       <section className="identities-band" id="identities">

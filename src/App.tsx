@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import Background3D from "./components/Background3D";
+import CursorGuide from "./components/CursorGuide";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -38,7 +38,7 @@ export default function App() {
   useMeta();
   return (
     <div className="shell">
-      <Background3D />
+      <CursorGuide />
       <a className="skip-link" href="#main" onClick={e => {
         e.preventDefault();
         const main = document.getElementById("main");

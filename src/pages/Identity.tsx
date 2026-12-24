@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import Hero3D from "../components/Hero3D";
+import HeroPortrait from "../components/HeroPortrait";
 import Browser from "../components/Browser";
 import { byIdentity, byTypeAndIdentity } from "../lib/content";
 import { IDENTITY_INFO, type Identity as IdentityType } from "../lib/types";
@@ -35,7 +35,7 @@ export default function IdentityPage() {
             <Link className="btn btn--ghost" to="/contact">Work with me →</Link>
           </div>
         </div>
-        <Hero3D variant={name.toLowerCase() as "cybersecurity" | "fashion" | "visuals"} />
+        <HeroPortrait />
       </section>
       <div className="identity-jump">
         <button type="button" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>Projects ({projects.length})</button>
