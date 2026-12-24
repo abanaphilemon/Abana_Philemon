@@ -38,7 +38,8 @@ main{flex:1;width:100%;position:relative;z-index:1;overflow-x:hidden}
 .nav__chevron{color:var(--y);font-size:.9rem;font-weight:400}
 .nav__group{position:relative}
 .nav__panel{position:absolute;top:100%;left:-1rem;min-width:210px;background:var(--y);color:var(--k);padding:.5rem;display:none;flex-direction:column;border:1px solid var(--y);box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.nav__panel--open,.nav__group:hover .nav__panel,.nav__group:focus-within .nav__panel{display:flex}
+.nav__panel--open{display:flex!important}
+  .nav__group:hover .nav__panel,.nav__group:focus-within .nav__panel{display:flex}
 .nav__panel a{color:var(--k);padding:.55rem .75rem;font-size:.85rem;font-weight:600;display:block;min-height:44px}
 .nav__panel a:hover{background:var(--k);color:var(--y);opacity:1}
 .nav-toggle{display:none;background:none;border:1px solid var(--white-a);width:44px;height:44px;padding:11px 9px;flex-direction:column;justify-content:space-between;cursor:pointer;min-height:44px}
@@ -176,10 +177,10 @@ section[id]{scroll-margin-top:130px}
   .nav{position:absolute;top:100%;left:0;right:0;background:var(--k);border-bottom:1px solid var(--y);padding:1rem var(--gutter) 1.5rem;flex-direction:column;align-items:stretch;gap:.25rem;display:none;max-height:calc(100vh - var(--nav-height));overflow-y:auto;z-index:51}
   .nav--open{display:flex}
   .nav__link{justify-content:space-between;font-size:.9rem;padding:.875rem 0;border-bottom:1px solid var(--white-a);width:100%}
-  .nav__panel{position:static;display:none;background:var(--y);margin:.25rem 0 .5rem;box-shadow:none;border:0;border-radius:4px;width:100%;min-width:0}
-  .nav__panel--open{display:flex}
-  .nav__group:hover .nav__panel{display:none}
-  .nav__panel a{padding:.65rem .75rem;font-size:.85rem}
+  .nav__panel{position:static;display:none;background:var(--y);margin:.25rem 0 .5rem;box-shadow:none;border:0;border-radius:4px;width:100%;min-width:0;overflow:visible}
+  .nav__group .nav__panel--open{display:flex!important}
+  .nav__panel a{padding:.65rem .75rem;font-size:.85rem;color:var(--k);font-weight:600;display:block;min-height:44px}
+  .nav__panel a:hover{background:rgba(0,0,0,.15);color:var(--k)}
   .identity-jump{top:var(--nav-height);padding:.5rem 1rem;gap:.4rem 1rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .identity-jump a,.identity-jump button{font-size:.72rem;padding:.35rem 0;white-space:nowrap}
   .hero{padding-block:2rem;gap:1.5rem}
